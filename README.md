@@ -35,9 +35,17 @@ Ryzen AI 7 PRO 350で、512×512は読み込み約117秒＋1枚あたり約32秒
 変換済みモデルは[Hugging Face](https://huggingface.co/Tomoali/MOSS-Image-SFT-4-steps-ryzen-ai-npu)で配布しています。
 
 ### [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)
-text-to-imageモデルMiniMax-H3-Image（6ステップ）を、AMD Ryzen AIのNPUで動かすための実行環境と変換スクリプト。画像サイズは1024×1024。Transformerの投影とattention、デコーダの投影がNPUで動きます。
-Ryzen AI 7 PRO 350で、1枚あたり368秒（連続6回の中央値）。生成プロセスのメモリとNPUの共有メモリは、合わせて最大4.33GB。
+text-to-imageモデルMiniMax-H3-Image（6ステップ）を、AMD Ryzen AIのNPUで動かすための実行環境と変換スクリプト。画像サイズは既定が1024×1024で、768×1344や1344×768など、同じ画素数までの縦長・横長にも対応。Transformerの投影とattention、デコーダの投影がNPUで動きます。
+Ryzen AI 7 PRO 350で、1024×1024は1枚あたり368秒（連続6回の中央値）。生成プロセスのメモリとNPUの共有メモリは、合わせて最大4.33GB。
 変換済みモデルは[Hugging Face](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)で配布しています。
+
+### [super-resolution-ryzen-ai-npu](https://github.com/tomhda/super-resolution-ryzen-ai-npu)
+画像を4倍に拡大するコマンドラインツール。超解像モデル3種（4xNomosUni_span_multijpg / realesr-general-x4v3 / realesr-animevideov3）を、AMD Ryzen AIのNPUで動かします。入力サイズは任意で、512×512のタイルに分けて処理します。
+Ryzen AI 7 PRO 350で、512×512→2048×2048の処理は1枚あたり0.9〜2.5秒。モデルの読み込みを含めた起動から終了までは2.4〜5.3秒（どちらもモデルによる）。
+モデルは上記ノートのHugging Faceの配布物を使います。
+
+### [ComfyUI-tomhda-RyzenAI-NPU](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)
+上記のmoss-image-ryzen-ai-npu、minimax-h3-image-ryzen-ai-npu、super-resolution-ryzen-ai-npuをComfyUIから使うためのカスタムノード3つと、見本のワークフロー4本。各ノードはそれぞれのリポジトリのスクリプトを別プロセスで呼び、出力をIMAGEとして返します。
 
 ---
 
@@ -123,9 +131,17 @@ On a Ryzen AI 7 PRO 350, 512×512 takes 117 s to load plus 32 s per image, and 1
 The converted model is on [Hugging Face](https://huggingface.co/Tomoali/MOSS-Image-SFT-4-steps-ryzen-ai-npu).
 
 ### [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)
-Runtime and conversion scripts for running the six-step text-to-image model MiniMax-H3-Image on the AMD Ryzen AI NPU at 1024×1024. The transformer's projections and attention and the decoder's projections run on the NPU.
-On a Ryzen AI 7 PRO 350, one image takes 368 s end to end (median of six back-to-back runs). The generation processes' memory plus NPU shared memory peaks at 4.33 GB.
+Runtime and conversion scripts for running the six-step text-to-image model MiniMax-H3-Image on the AMD Ryzen AI NPU. It generates 1024×1024 images by default, and portrait or landscape sizes up to the same pixel count, such as 768×1344 and 1344×768. The transformer's projections and attention and the decoder's projections run on the NPU.
+On a Ryzen AI 7 PRO 350, one 1024×1024 image takes 368 s end to end (median of six back-to-back runs). The generation processes' memory plus NPU shared memory peaks at 4.33 GB.
 The converted model is on [Hugging Face](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu).
+
+### [super-resolution-ryzen-ai-npu](https://github.com/tomhda/super-resolution-ryzen-ai-npu)
+Command-line 4x image upscaler. It runs three super-resolution models (4xNomosUni_span_multijpg / realesr-general-x4v3 / realesr-animevideov3) on the AMD Ryzen AI NPU. Inputs of any size are processed in 512×512 tiles.
+On a Ryzen AI 7 PRO 350, processing one 512×512 image into 2048×2048 takes 0.9 to 2.5 s, and 2.4 to 5.3 s from start to exit including model loading, depending on the model.
+It uses the model files on Hugging Face listed in the notes above.
+
+### [ComfyUI-tomhda-RyzenAI-NPU](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)
+Three ComfyUI custom nodes and four example workflows for using moss-image-ryzen-ai-npu, minimax-h3-image-ryzen-ai-npu and super-resolution-ryzen-ai-npu above from ComfyUI. Each node starts that repository's script as a separate process and returns its output as an IMAGE.
 
 ---
 
