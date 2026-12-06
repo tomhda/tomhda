@@ -47,6 +47,11 @@ Ryzen AI 7 PRO 350で、512×512→2048×2048の処理は1枚あたり0.9〜2.5�
 ### [ComfyUI-tomhda-RyzenAI-NPU](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)
 上記のmoss-image-ryzen-ai-npu、minimax-h3-image-ryzen-ai-npu、super-resolution-ryzen-ai-npuをComfyUIから使うためのカスタムノード3つと、見本のワークフロー4本。各ノードはそれぞれのリポジトリのスクリプトを別プロセスで呼び、出力をIMAGEとして返します。
 
+### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)
+H2O.aiの判定モデルH2O-Lightning-4Bを、AMD Ryzen AIのNPUで動かすための実行環境と変換スクリプト。テキストや画像についてのyes/no・選択・スコア・位置（box）の問いに、公式と同じAPIで答えます。言語モデルのMLPと投影の行列積と、ビジョンエンコーダがNPUで動きます。
+Ryzen AI 7 PRO 350で、1280×800の画面1枚に12問の依頼は中央値60.8秒（公式の重みをCPUのPyTorchで動かすと201.6秒）。画面100枚・1,105問の正解数は1,080（CPUのPyTorchは1,081）。
+変換済みモデルは[Hugging Face](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)で配布しています。
+
 ---
 
 ## アプリ
@@ -142,6 +147,11 @@ It uses the model files on Hugging Face listed in the notes above.
 
 ### [ComfyUI-tomhda-RyzenAI-NPU](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)
 Three ComfyUI custom nodes and four example workflows for using moss-image-ryzen-ai-npu, minimax-h3-image-ryzen-ai-npu and super-resolution-ryzen-ai-npu above from ComfyUI. Each node starts that repository's script as a separate process and returns its output as an IMAGE.
+
+### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)
+Runtime and conversion scripts for running H2O.ai's decision model H2O-Lightning-4B on the AMD Ryzen AI NPU. It answers yes/no, choice, score and box questions about text and images through the official API. The language model's MLP and projection matrix multiplications and the vision encoder run on the NPU.
+On a Ryzen AI 7 PRO 350, a request with 12 questions about one 1280×800 screenshot takes a median 60.8 s (201.6 s for the official weights in PyTorch on the CPU). Of 1,105 questions on 100 screenshots, 1,080 are answered correctly (1,081 for PyTorch on the CPU).
+The converted model is on [Hugging Face](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu).
 
 ---
 
