@@ -69,7 +69,7 @@ Windows用動画再生プレーヤー。Windows標準の再生アプリのUXを�
 また簡単な編集ツールも組み込んであり、他の編集アプリを開かずにトリミング・クロップ・回転・速度変更などが可能です。[エージェントフレンドリー](https://github.com/tomhda/agent-friendly-mark)。
 
 ### [agent-friendly-mark](https://github.com/tomhda/agent-friendly-mark) [![agent-friendly](https://raw.githubusercontent.com/tomhda/agent-friendly-mark/main/badges/badge.svg)](https://github.com/tomhda/agent-friendly-mark)
-AIエージェントが使いやすいように作ったソフトに付けるマーク。基準・確かめ方・AGENTS.mdのひな形・バッジを置いています。  
+AIエージェントが使いやすいように作ったもの（ソフト・ウェブサイト・ウェブサービス・API）に付けるマーク。基準・確かめ方・AGENTS.mdとllms.txtのひな形・バッジを置いています。  
 上記のTOGU SCALERとSILframeはこの基準で作っています。WTFPLライセンス。
 
 ---
@@ -170,7 +170,7 @@ A video player for Windows. It keeps the UX of the stock Windows player as intac
 It also has simple editing tools built in, so you can trim, crop, rotate and change speed without opening another editing app. [Agent-friendly](https://github.com/tomhda/agent-friendly-mark).
 
 ### [agent-friendly-mark](https://github.com/tomhda/agent-friendly-mark) [![agent-friendly](https://raw.githubusercontent.com/tomhda/agent-friendly-mark/main/badges/badge.svg)](https://github.com/tomhda/agent-friendly-mark)
-A mark for software built so AI agents can use it easily. The repository holds the criteria, how to check them, an AGENTS.md template, and the badge.  
+A mark for anything built so AI agents can use it easily: software, websites, web services, APIs. The repository holds the criteria, how to check them, templates for AGENTS.md and llms.txt, and the badge.  
 TOGU SCALER and SILframe above are built to these criteria. Licensed under WTFPL.
 
 ---
