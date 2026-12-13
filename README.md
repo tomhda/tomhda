@@ -11,41 +11,50 @@ tomhdaです。
 
 仕事で使う便利ツールや、個人的に興味のあるプロダクトを製作しています。
 
-## AMD Ryzen AI NPU
+# AMD Ryzen AI NPU
 
-手元のノートPCで画面の判定や画像の生成・拡大を試しています。以下はRyzen AI 7 PRO 350での実測です。
+AMD Ryzen AI NPU（XDNA 2）向けに公開AIモデルを移植・最適化し、ローカルで動く推論ツールを開発しています。<br>
+開発と性能測定には、Ryzen AI 7 PRO 350を搭載したノートPCを使っています。
 
 Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/decision-models-for-the-amd-ryzen-ai-npu) · [画像生成](https://huggingface.co/collections/Tomoali/image-generation-models-for-the-amd-ryzen-ai-npu) · [超解像](https://huggingface.co/collections/Tomoali/super-resolution-models-for-the-amd-ryzen-ai-npu-onnx)
 
-### 判定モデル
+## 判定モデル
 
-**[pplx-decider-flash-v1.2](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)** · [モデル本体](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)  
-テキストや画像について複数の質問にまとめて答えるPerplexityのモデルです。1280×800の画面1枚に12問で、前処理と推論の合計は中央値 **3.25秒** でした。
+### [pplx-decider-flash-v1.2-ryzen-ai-npu](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)</sub>
 
-**[H2O-Lightning-4B](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)** · [モデル本体](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)  
-「ボタンはどこにあるか」と聞くと、画面上の位置を矩形で返せます。1280×800の画面1枚に12問で、送信から応答までの中央値は **7.9秒** でした。
+[perplexity-ai/pplx-decider-flash-v1.2](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2)（4B）のRyzen AI NPU対応版です。テキストや画像に対するYes/No・多肢選択・スコア評価の質問にまとめて答えます。1280×800のスクリーンショット1枚に12問を送ったとき、前処理と推論の合計は中央値 **3.25秒** でした。
 
-**[d1-3B](https://github.com/tomhda/d1-3b-ryzen-ai-npu)** · [モデル本体](https://huggingface.co/Tomoali/d1-3B-ryzen-ai-npu)  
-「ログインフォームがあるか」「エラーが出ているか」など、ブラウザ画面を調べる10問のプリセット付き。調整に使わなかった41画面での正解率は **95.8%** でした。
+### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)</sub>
 
-**[d1-2B](https://github.com/tomhda/d1-2b-ryzen-ai-npu)** · [モデル本体](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)  
-PyTorchなしで動くLiquid AIの小型判定モデルです。起動前から推論後までのPC全体のメモリ使用量の増加は、中央値で4.28 GBでした。
+[h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b)のNPU対応版です。テキストや画像の分類・採点に加え、ボタンや入力欄の位置を矩形の座標で返せます。22画面で各3〜4個の要素を探したところ、1画面あたりの処理時間は中央値 **16.86秒** で、旧版から19.4%短縮しました。
 
-### 画像生成
+### [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/d1-3B-ryzen-ai-npu)</sub>
 
-**[MOSS-Image-SFT](https://github.com/tomhda/moss-image-ryzen-ai-npu)** · [モデル本体](https://huggingface.co/Tomoali/MOSS-Image-SFT-4-steps-ryzen-ai-npu)  
-[4ステップ版のLoRA](https://huggingface.co/akhaliq/MOSS-Image-SFT-4-steps)を統合。読み込み後の生成時間は1枚あたり512×512で約32秒、1024×1024で約65秒です。
+[LiquidAI/d1-3B](https://huggingface.co/LiquidAI/d1-3B)の言語モデルと画像エンコーダをともにNPUで動かす推論環境です。ログインフォームの有無やページの種類など、ブラウザ画面の10項目を判定するプリセットを用意しました。調整に使わなかった41画面での正解率は **95.8%** でした。
 
-**[MiniMax-H3-Image](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)** · [モデル本体](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)  
-正方形に加え、768×1344の縦長や1344×768の横長にも対応。1024×1024では、読み込みを含めて1枚あたり中央値368秒です。
+### [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)</sub>
 
-### 超解像
+[LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B)をPyTorchなしで動かす軽量な推論環境です。テキストや画像に対する複数の質問を処理し、選択肢ごとの確率を返します。Ryzen AI Software 1.9.0でCPUのAttentionをタイル分割し、画像キャッシュを使って1画面24問を中央値 **2.14秒** で処理しました。
 
-**[画像を4倍に拡大するコマンドラインツール](https://github.com/tomhda/super-resolution-ryzen-ai-npu)**  
-大きな画像は512×512のタイルに分けて処理します。512×512から2048×2048への拡大は、モデル読み込み後で1枚0.87〜2.45秒です。
+## 画像生成
 
-**[超解像の検証ノート](https://github.com/tomhda/ryzen-ai-npu-super-resolution-notes)**  
-Real-ESRGAN、SwinIR、AdcSRなどをNPUで動かした記録です。内蔵GPUとの速度比較、不具合の回避方法、AMDへの報告（[#397](https://github.com/amd/RyzenAI-SW/issues/397) · [#398](https://github.com/amd/RyzenAI-SW/issues/398) · [#402](https://github.com/amd/RyzenAI-SW/issues/402)）をまとめています。
+### [moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/MOSS-Image-SFT-4-steps-ryzen-ai-npu)</sub>
+
+[MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT)に[4ステップ版のLoRA](https://huggingface.co/akhaliq/MOSS-Image-SFT-4-steps)を統合したNPU版です。テキストから正方形・縦長・横長の画像を生成でき、img2imgにも試験対応しています。高速モードでテキスト埋め込みを再利用し、1024×1024で起動から保存まで **平均103秒** でした（2回計測）。
+
+### [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)</sub>
+
+[MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)のNPU対応版です。6ステップで2048×2048の正方形、1536×2688の縦長、2688×1536の横長画像を直接生成できます。元画像とプロンプトから別の画像を生成するimg2imgにも試験対応しています。高速モードでテキスト埋め込みを再利用し、2048×2048を **10分29秒** で生成・保存しました（1回計測）。
+
+## 超解像
+
+### [super-resolution-ryzen-ai-npu](https://github.com/tomhda/super-resolution-ryzen-ai-npu)
+
+画像の縦横を4倍に拡大するコマンドラインツールです。写真やアニメ向けの超解像モデル3種から選べ、大きな画像は512×512のタイルに分けて処理します。512×512から2048×2048への拡大は、モデルの読み込みとファイル入出力を除き **0.87〜2.45秒** でした。
+
+### [ryzen-ai-npu-super-resolution-notes](https://github.com/tomhda/ryzen-ai-npu-super-resolution-notes)
+
+Real-ESRGAN、SwinIR、AdcSRなどをNPUに移植した際の記録です。内蔵GPUとの速度・画質の比較や、処理の一部をCPUに移して高速化した例、AMDに報告した不具合（[#397](https://github.com/amd/RyzenAI-SW/issues/397) · [#398](https://github.com/amd/RyzenAI-SW/issues/398) · [#402](https://github.com/amd/RyzenAI-SW/issues/402)）と回避策をまとめています。
 
 <details>
 <summary>変換済みの超解像モデルを個別にダウンロード</summary>
@@ -56,28 +65,45 @@ Real-ESRGAN、SwinIR、AdcSRなどをNPUで動かした記録です。内蔵GPU�
 
 </details>
 
-### ComfyUI
+## ComfyUI
 
-**[画像生成と4倍拡大のカスタムノード](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)**  
-MOSS-Image、MiniMax-H3-Image、4倍拡大の3ノード。MOSS-Imageで生成した画像をそのまま4倍に拡大する例など、ワークフローを4本同梱しています。
+### [ComfyUI-tomhda-RyzenAI-NPU](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)
 
-## Windowsアプリ
+MOSS-Image、MiniMax-H3-Image、4倍超解像をComfyUIから使えるカスタムノード4種です。MOSSでの生成から4倍拡大までをつなぐ例や、H3の2K生成、両モデルのimg2imgなど、8本のワークフローを同梱しています。
 
-- **[TOGU SCALER](https://github.com/tomhda/togu-scaler)**　画像や動画の高画質化と動画のフレーム補間をPC内で行えます。GPUとAMD Ryzen AIのNPUに対応。
-- **[SILframe](https://github.com/tomhda/SILframe)**　コマ送りやフレームのコピーができる動画プレーヤー。再生中の動画をそのままトリミングしたり、切り抜いたりできます。
-- **[codex-app-recovery](https://github.com/tomhda/codex-app-recovery)**　Windows版Codexが起動ロゴで止まる、メッセージを送れないといったときの非公式復旧ツール。
+# Windowsアプリ
 
-## Chrome拡張
+### [togu-scaler](https://github.com/tomhda/togu-scaler)
 
-- **[SILroom](https://github.com/tomhda/SILroom)**　Chatworkのルームをスペースごとに整理。DMを分けたり、通知のあるルームを優先して表示したりできます。
-- **[SILVA EDIT](https://github.com/tomhda/silva-edit)**　Chromeのサイドパネルで動画や音声を編集。短く切る、音声だけ取り出す、1コマを画像にする、といった作業に。
-- **[SILHack](https://github.com/tomhda/SILHack)**　チャットの改行と送信をサイトごとに設定。「Enterで改行、Ctrl+Enterで送信」にそろえられます。
+TOGU SCALERは、画像・動画の超解像、圧縮ノイズの除去、動画のフレーム補間をローカルで行うWindowsアプリです。動画の1コマでモデルごとの仕上がりを比較し、選んだ設定でファイルを一括変換できます。DirectX 12対応GPUで動作し、拡張キットを導入すると超解像にRyzen AI NPUも使えます。
 
-## AIエージェント向けの取り組み
+### [SILframe](https://github.com/tomhda/SILframe)
 
-**[Agent-Friendly Mark](https://github.com/tomhda/agent-friendly-mark)** [![agent-friendly](https://raw.githubusercontent.com/tomhda/agent-friendly-mark/main/badges/badge.svg)](https://github.com/tomhda/agent-friendly-mark)
+コマ送りと簡易編集に対応したWindows用動画プレーヤーです。表示中のフレームをコピーしたり、PNGで保存したりできます。動画を複数のカットに分け、カットごとにクロップや回転、速度変更を加えて書き出せます。
 
-AIエージェントが使いやすいように作ったアプリやWebサイト、APIに付けるマークです。TOGU SCALERとSILframeでは、このマークからエージェント向けの説明書を開けます。
+### [codex-app-recovery](https://github.com/tomhda/codex-app-recovery)
+
+Windows版Codexが起動ロゴで止まる、送信待ちのメッセージを再開できないといった不具合に対処する非公式ツールです。専用のショートカットから起動すると、アプリの外から応答の途切れを検知し、自動復旧を試みます。
+
+# Chrome拡張
+
+### [SILroom](https://github.com/tomhda/SILroom)
+
+Chatworkのカテゴリーを左側のサイドバーに並べ、ルーム一覧を切り替えられるChrome拡張です。複数のカテゴリーに属するルームはそれぞれに表示されます。DMや自分宛のメッセージがあるルームだけに絞り込むこともできます。
+
+### [silva-edit](https://github.com/tomhda/silva-edit)
+
+SILVA EDITは、Chromeのサイドパネルで動画や音声を編集する拡張機能です。トリミングや音声抽出のほか、1本の動画を複数のクリップに分割したり、複数の動画から同じ時点のフレームを一括でPNGに書き出したりできます。
+
+### [SILHack](https://github.com/tomhda/SILHack)
+
+ChatGPT、Claude、Geminiなどで改行と送信のキーをサイトごとに設定できるChrome拡張です。`Enter` で改行、`Ctrl+Enter` で送信に統一したり、Geminiを開いたときのモデルと思考レベルを指定したりできます。
+
+# AIエージェント向けの取り組み
+
+### [agent-friendly-mark](https://github.com/tomhda/agent-friendly-mark) [![agent-friendly](https://raw.githubusercontent.com/tomhda/agent-friendly-mark/main/badges/badge.svg)](https://github.com/tomhda/agent-friendly-mark)
+
+AIエージェントが操作方法を調べ、作業を実行し、結果まで自分で確認できることを示すマークです。アプリやWebサイト、APIの開発者が基準に沿って自己評価し、バッジから操作ガイドにリンクします。TOGU SCALERとSILframeで採用しています。
 
 判定基準、確認方法、`AGENTS.md` と `llms.txt` のひな形、バッジをWTFPLで公開しています。
 
@@ -96,41 +122,50 @@ My hope is that AI can become a real source of strength for people like me, who 
 
 I build handy tools for my work, and products I'm personally curious about.
 
-## AMD Ryzen AI NPU
+# AMD Ryzen AI NPU
 
-I use the NPU in my PC to check screenshots, generate images and upscale them. I measured the results below on a Ryzen AI 7 PRO 350.
+I port and optimize AI models for the AMD Ryzen AI NPU (XDNA 2) and build tools to run them locally.<br>
+I use a laptop with a Ryzen AI 7 PRO 350 for development and all the benchmarks below.
 
 Hugging Face collections · [Decision models](https://huggingface.co/collections/Tomoali/decision-models-for-the-amd-ryzen-ai-npu) · [Image generation](https://huggingface.co/collections/Tomoali/image-generation-models-for-the-amd-ryzen-ai-npu) · [Super-resolution](https://huggingface.co/collections/Tomoali/super-resolution-models-for-the-amd-ryzen-ai-npu-onnx)
 
-### Decision models
+## Decision models
 
-**[pplx-decider-flash-v1.2](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)** · [Model files](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)  
-Perplexity’s model answers several questions about a text or image in one request. For 12 questions sent together about one 1280×800 screenshot, preprocessing and inference took a median of **3.25 seconds**.
+### [pplx-decider-flash-v1.2-ryzen-ai-npu](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)</sub>
 
-**[H2O-Lightning-4B](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)** · [Model files](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)  
-Ask “Where is the button?” and the model can return a bounding box. For 12 questions about one 1280×800 screenshot, the median time from sending the request to receiving the response was **7.9 seconds**.
+A Ryzen AI NPU port of [perplexity-ai/pplx-decider-flash-v1.2](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2), a 4B decision model. It answers yes/no, multiple-choice and scoring questions about text and images in one request. For 12 questions about a 1280×800 screenshot, preprocessing and inference together took a median of **3.25 seconds**.
 
-**[d1-3B](https://github.com/tomhda/d1-3b-ryzen-ai-npu)** · [Model files](https://huggingface.co/Tomoali/d1-3B-ryzen-ai-npu)  
-A preset checks 10 things on a browser screenshot, including whether a login form or an error message is visible. It reached **95.8% accuracy** on 41 screenshots held out from tuning.
+### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)</sub>
 
-**[d1-2B](https://github.com/tomhda/d1-2b-ryzen-ai-npu)** · [Model files](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)  
-Liquid AI’s smaller decision model runs without PyTorch. After inference, the median increase in physical RAM use across the whole PC was 4.28 GB over the pre-launch baseline.
+This NPU port of [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) can classify and score text and images, and return bounding boxes for buttons and input fields. Locating three or four targets per screenshot took a median of **16.86 seconds** across 22 screenshots, 19.4% less time than the previous version.
 
-### Image generation
+### [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/d1-3B-ryzen-ai-npu)</sub>
 
-**[MOSS-Image-SFT](https://github.com/tomhda/moss-image-ryzen-ai-npu)** · [Model files](https://huggingface.co/Tomoali/MOSS-Image-SFT-4-steps-ryzen-ai-npu)  
-Includes the [four-step LoRA](https://huggingface.co/akhaliq/MOSS-Image-SFT-4-steps). Once the model loads, each image takes about 32 seconds at 512×512 or 65 seconds at 1024×1024.
+Both the language model and the vision encoder of [LiquidAI/d1-3B](https://huggingface.co/LiquidAI/d1-3B) run on the NPU. A preset runs 10 checks on browser screenshots, including identifying the page type and detecting login forms. It achieved **95.8% accuracy** on 41 screenshots held out from tuning.
 
-**[MiniMax-H3-Image](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)** · [Model files](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)  
-Generates square, portrait and landscape images, including 768×1344 and 1344×768. At 1024×1024 the median was 368 seconds per image, including loading.
+### [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)</sub>
 
-### Super-resolution
+A lightweight runtime for [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) that works without PyTorch. It answers multiple questions about text or an image with probabilities for each option. With Ryzen AI Software 1.9.0, tiled CPU attention and a warm vision cache, 24 questions per screenshot took a median of **2.14 seconds**.
 
-**[4× command-line upscaler](https://github.com/tomhda/super-resolution-ryzen-ai-npu)**  
-The tool splits large images into 512×512 tiles. Upscaling a 512×512 image to 2048×2048 took 0.87–2.45 seconds after model loading, depending on the model.
+## Image generation
 
-**[Super-resolution notes](https://github.com/tomhda/ryzen-ai-npu-super-resolution-notes)**  
-My experiments with Real-ESRGAN, SwinIR, AdcSR and other models on the NPU. The notes cover speed comparisons with the integrated GPU, workarounds and the bugs I reported to AMD ([#397](https://github.com/amd/RyzenAI-SW/issues/397) · [#398](https://github.com/amd/RyzenAI-SW/issues/398) · [#402](https://github.com/amd/RyzenAI-SW/issues/402)).
+### [moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/MOSS-Image-SFT-4-steps-ryzen-ai-npu)</sub>
+
+This port of [MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT) integrates the [four-step LoRA](https://huggingface.co/akhaliq/MOSS-Image-SFT-4-steps). It generates square, portrait and landscape images from text, with experimental support for starting from an existing image (img2img). Two 1024×1024 runs in fast mode with cached text embeddings averaged **103 seconds** each from startup to PNG output.
+
+### [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)</sub>
+
+This port of [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) generates images in six steps at native resolutions including 2048×2048, 1536×2688 and 2688×1536. It also supports experimental img2img. In one fast-mode run with a cached text embedding, generating and saving a 2048×2048 PNG took **10 minutes 29 seconds**.
+
+## Super-resolution
+
+### [super-resolution-ryzen-ai-npu](https://github.com/tomhda/super-resolution-ryzen-ai-npu)
+
+This command-line tool upscales images 4× in each dimension. It offers three models for photos and anime and splits large images into 512×512 tiles. Upscaling from 512×512 to 2048×2048 took **0.87–2.45 seconds** depending on the model, excluding model loading and file I/O.
+
+### [ryzen-ai-npu-super-resolution-notes](https://github.com/tomhda/ryzen-ai-npu-super-resolution-notes)
+
+My notes on porting Real-ESRGAN, SwinIR, AdcSR and other models to the NPU. They compare speed and image quality with the integrated GPU, explain how moving some operations to the CPU sped up inference, and cover workarounds for issues I reported to AMD ([#397](https://github.com/amd/RyzenAI-SW/issues/397) · [#398](https://github.com/amd/RyzenAI-SW/issues/398) · [#402](https://github.com/amd/RyzenAI-SW/issues/402)).
 
 <details>
 <summary>Download individual super-resolution models</summary>
@@ -141,27 +176,44 @@ To download [AdcSR](https://huggingface.co/Tomoali/AdcSR-onnx), you need to acce
 
 </details>
 
-### ComfyUI
+## ComfyUI
 
-**[Custom nodes for image generation and 4× upscaling](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)**  
-Three nodes for MOSS-Image, MiniMax-H3-Image and 4× upscaling. The four example workflows include one that generates an image with MOSS-Image and upscales it in a single run.
+### [ComfyUI-tomhda-RyzenAI-NPU](https://github.com/tomhda/ComfyUI-tomhda-RyzenAI-NPU)
 
-## Windows apps
+Four custom nodes for MOSS-Image, MiniMax-H3-Image and 4× upscaling. The eight sample workflows include chaining MOSS generation with 4× upscaling, generating native 2K images with H3 and using img2img with either model.
 
-- **[TOGU SCALER](https://github.com/tomhda/togu-scaler)** upscales images and videos and interpolates video frames locally. Supports GPUs and the AMD Ryzen AI NPU.
-- **[SILframe](https://github.com/tomhda/SILframe)** is a video player with frame stepping and frame copying. You can trim or crop a video right in the player.
-- **[codex-app-recovery](https://github.com/tomhda/codex-app-recovery)** is an unofficial recovery tool for the Codex app on Windows. It helps when the app gets stuck on the startup logo or messages won’t send.
+# Windows apps
 
-## Chrome extensions
+### [togu-scaler](https://github.com/tomhda/togu-scaler)
 
-- **[SILroom](https://github.com/tomhda/SILroom)** organizes Chatwork rooms into spaces, separates direct messages and prioritizes rooms with notifications.
-- **[SILVA EDIT](https://github.com/tomhda/silva-edit)** lets you trim video and audio, extract audio tracks and save individual frames from Chrome’s side panel.
-- **[SILHack](https://github.com/tomhda/SILHack)** lets you set keyboard shortcuts for each chat site. You can use Enter for a new line and Ctrl+Enter to send across supported sites.
+TOGU SCALER is a Windows app for upscaling images and videos, reducing compression artifacts and interpolating video frames locally. You can compare models on a single frame before applying your settings to a batch of files. It runs on DirectX 12 GPUs, with an optional kit for upscaling on the Ryzen AI NPU.
 
-## Tools for AI agents
+### [SILframe](https://github.com/tomhda/SILframe)
 
-**[Agent-Friendly Mark](https://github.com/tomhda/agent-friendly-mark)** [![agent-friendly](https://raw.githubusercontent.com/tomhda/agent-friendly-mark/main/badges/badge.svg)](https://github.com/tomhda/agent-friendly-mark)
+A Windows video player with frame stepping and built-in editing. You can copy the current frame to the clipboard or save it as a PNG. Split a video into clips, then crop, rotate and adjust the speed of each clip before export.
 
-A mark for apps, websites and APIs built to be easy for AI agents to use. In TOGU SCALER and SILframe, the badge links directly to the instructions for agents.
+### [codex-app-recovery](https://github.com/tomhda/codex-app-recovery)
+
+An unofficial recovery tool for the Windows Codex app when it hangs on the startup logo or queued messages won’t resume. The included shortcut starts a helper alongside Codex to detect stalled responses and attempt automatic recovery.
+
+# Chrome extensions
+
+### [SILroom](https://github.com/tomhda/SILroom)
+
+A Chrome extension for switching between Chatwork categories in a sidebar. Rooms appear in every category they belong to. You can also filter the list to direct messages or rooms with messages addressed to you.
+
+### [silva-edit](https://github.com/tomhda/silva-edit)
+
+SILVA EDIT is a video and audio editor for Chrome’s side panel. Along with trimming and extracting audio, you can split a video into clips or export PNG frames from the same timestamp across multiple videos.
+
+### [SILHack](https://github.com/tomhda/SILHack)
+
+A Chrome extension for setting send and newline shortcuts on each chat site, including ChatGPT, Claude and Gemini. You can use `Enter` for a new line and `Ctrl+Enter` to send across sites, and choose which model and thinking level Gemini opens with.
+
+# Tools for AI agents
+
+### [agent-friendly-mark](https://github.com/tomhda/agent-friendly-mark) [![agent-friendly](https://raw.githubusercontent.com/tomhda/agent-friendly-mark/main/badges/badge.svg)](https://github.com/tomhda/agent-friendly-mark)
+
+This mark indicates that an AI agent can find instructions, complete a task and verify the result on its own. Developers check their apps, websites or APIs against the criteria and link the badge to a guide for agents. I use it in TOGU SCALER and SILframe.
 
 The criteria, checks, `AGENTS.md` and `llms.txt` templates and badge are available under the WTFPL.
