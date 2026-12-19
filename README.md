@@ -44,7 +44,7 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ### [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)</sub>
 
-[MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)のNPU対応版です。6ステップで2048×2048の正方形、1536×2688の縦長、2688×1536の横長画像を直接生成できます。元画像とプロンプトから別の画像を生成するimg2imgにも試験対応しています。高速モードでテキスト埋め込みを再利用し、2048×2048を **10分29秒** で生成・保存しました（1回計測）。
+[MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)のNPU対応版です。6ステップで2048×2048の正方形、1536×2688の縦長、2688×1536の横長画像を直接生成できます。元画像とプロンプトから別の画像を生成するimg2imgにも試験対応しています。高速モードで[セッションの並列読み込み](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu#parallel-session-loading)を有効にし、テキスト埋め込みを再利用したところ、PNGの保存まで1024×1024で **約3分20秒**（2回とも）、2048×2048で **約8分35秒**（1回計測）でした。
 
 ## 超解像
 
@@ -155,7 +155,7 @@ This port of [MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SF
 
 ### [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/MiniMax-H3-Image-ryzen-ai-npu)</sub>
 
-This port of [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) generates images in six steps at native resolutions including 2048×2048, 1536×2688 and 2688×1536. It also supports experimental img2img. In one fast-mode run with a cached text embedding, generating and saving a 2048×2048 PNG took **10 minutes 29 seconds**.
+This port of [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image) generates images in six steps at native resolutions including 2048×2048, 1536×2688 and 2688×1536. It also supports experimental img2img. With [parallel session loading](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu#parallel-session-loading) enabled in fast mode and a cached text embedding, generating and saving a PNG took about **3 minutes 20 seconds** at 1024×1024 (both runs) and **8 minutes 35 seconds** at 2048×2048 (one run).
 
 ## Super-resolution
 
