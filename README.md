@@ -22,11 +22,11 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ### [pplx-decider-flash-v1.2-ryzen-ai-npu](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)</sub>
 
-[perplexity-ai/pplx-decider-flash-v1.2](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2)（4B）のRyzen AI NPU対応版です。テキストや画像に対するYes/No・多肢選択・スコア評価の質問にまとめて答えます。1280×800のスクリーンショット1枚に12問を送ったとき、前処理と推論の合計は中央値 **3.25秒** でした。
+[perplexity-ai/pplx-decider-flash-v1.2](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2)（4B）のRyzen AI NPU対応版です。テキストや画像に対するYes/No・多肢選択・スコア評価の質問にまとめて答えます。[FastPrefill](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu#fast-prefill)を有効にして1280×800のスクリーンショット11枚に各12問を送ったところ、1枚あたりの処理時間は中央値 **3.120秒** でした。
 
 ### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)</sub>
 
-[h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b)のNPU対応版です。テキストや画像の分類・採点に加え、ボタンや入力欄の位置を矩形の座標で返せます。22画面で各3〜4個の要素を探したところ、1画面あたりの処理時間は中央値 **16.86秒** で、旧版から19.4%短縮しました。
+[h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b)のNPU対応版です。テキストや画像の分類・採点に加え、ボタンや入力欄の位置を矩形の座標で返せます。[モード5](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu#packed-questions)では、同じ画面についての質問を6問ずつ並列処理します。1280×800のスクリーンショット11枚に各12問を送ったところ、1枚あたりの応答時間は中央値 **4.992秒** でした。
 
 ### [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/d1-3B-ryzen-ai-npu)</sub>
 
@@ -34,7 +34,7 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ### [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)</sub>
 
-[LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B)をPyTorchなしで動かす軽量な推論環境です。テキストや画像に対する複数の質問を処理し、選択肢ごとの確率を返します。Ryzen AI Software 1.9.0でCPUのAttentionをタイル分割し、画像キャッシュを使って1画面24問を中央値 **2.14秒** で処理しました。
+[LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B)をPyTorchなしで動かす軽量な推論環境です。テキストや画像に対する複数の質問を処理し、選択肢ごとの確率を返します。[FastFlowLM版](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/main/docs/fastflow.md)の128行カーネルをNPU Turboで使い、短文（123トークン）に対する3問を中央値 **51.88ミリ秒** で処理しました。別の連続測定では、PC全体の消費電力量は1リクエストあたり **2.06 J** でした。
 
 ## 画像生成
 
@@ -117,8 +117,8 @@ I'm tomhda.
 
 I'm from Japan and work at a small advertising agency.  
 Every product here was built by Codex, Claude Code and other AI tools.  
-I'm not an engineer, and I never really got much of a proper education.  
-My hope is that AI can become a real source of strength for people like me, who weren't blessed with much intelligence.
+I'm not an engineer, and I don't have a university degree.<br>
+I hope AI can help people like me push past the limits of what we can learn and do on our own.
 
 I build handy tools for my work, and products I'm personally curious about.
 
@@ -133,11 +133,11 @@ Hugging Face collections · [Decision models](https://huggingface.co/collections
 
 ### [pplx-decider-flash-v1.2-ryzen-ai-npu](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)</sub>
 
-A Ryzen AI NPU port of [perplexity-ai/pplx-decider-flash-v1.2](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2), a 4B decision model. It answers yes/no, multiple-choice and scoring questions about text and images in one request. For 12 questions about a 1280×800 screenshot, preprocessing and inference together took a median of **3.25 seconds**.
+A Ryzen AI NPU port of [perplexity-ai/pplx-decider-flash-v1.2](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2), a 4B decision model. It answers yes/no, multiple-choice and scoring questions about text and images in one request. With [FastPrefill](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu#fast-prefill) enabled, median processing time was **3.120 seconds** per screenshot across 11 screenshots (1280×800, 12 questions each).
 
 ### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)</sub>
 
-This NPU port of [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) can classify and score text and images, and return bounding boxes for buttons and input fields. Locating three or four targets per screenshot took a median of **16.86 seconds** across 22 screenshots, 19.4% less time than the previous version.
+This NPU port of [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) can classify and score text and images, and return bounding boxes for buttons and input fields. [Mode 5](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu#packed-questions) processes six questions about the same screenshot in parallel. Median response time was **4.992 seconds** per screenshot across 11 screenshots (1280×800, 12 questions each).
 
 ### [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/d1-3B-ryzen-ai-npu)</sub>
 
@@ -145,7 +145,7 @@ Both the language model and the vision encoder of [LiquidAI/d1-3B](https://huggi
 
 ### [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)</sub>
 
-A lightweight runtime for [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) that works without PyTorch. It answers multiple questions about text or an image with probabilities for each option. With Ryzen AI Software 1.9.0, tiled CPU attention and a warm vision cache, 24 questions per screenshot took a median of **2.14 seconds**.
+A lightweight runtime for [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) that works without PyTorch. It answers multiple questions about text or an image with probabilities for each option. With the 128-row [FastFlowLM](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/main/docs/fastflow.md) kernel in NPU Turbo mode, median latency was **51.88 ms** for three questions on a 123-token text input. In a separate sustained test, the whole system used **2.06 J** per request.
 
 ## Image generation
 
