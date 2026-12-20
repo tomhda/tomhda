@@ -18,6 +18,12 @@ AMD Ryzen AI NPU（XDNA 2）向けに公開AIモデルを移植・最適化し�
 
 Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/decision-models-for-the-amd-ryzen-ai-npu) · [画像生成](https://huggingface.co/collections/Tomoali/image-generation-models-for-the-amd-ryzen-ai-npu) · [超解像](https://huggingface.co/collections/Tomoali/super-resolution-models-for-the-amd-ryzen-ai-npu-onnx)
 
+## 言語モデル
+
+### [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)　<sub>[Windows版](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo/releases/tag/v0.1.0)</sub>
+
+[LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B)の入力処理を高速化する、Windows向けのFastFlowLM用パッチです。ローカルAPIを通じて、手元のPCでチャットや文章からの情報抽出ができます。Turboで[テキスト56問](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo/blob/v0.1.0/README.ja.md#プロファイルの選び方)を2周したときの中央値は、最初の文字が届くまで **213.2ミリ秒**、応答完了まで **342.5ミリ秒** でした。
+
 ## 判定モデル
 
 ### [pplx-decider-flash-v1.2-ryzen-ai-npu](https://github.com/tomhda/pplx-decider-flash-v1.2-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/pplx-decider-flash-v1.2-ryzen-ai-npu)</sub>
@@ -128,6 +134,12 @@ I port and optimize AI models for the AMD Ryzen AI NPU (XDNA 2) and build tools 
 I use a laptop with a Ryzen AI 7 PRO 350 for development and all the benchmarks below.
 
 Hugging Face collections · [Decision models](https://huggingface.co/collections/Tomoali/decision-models-for-the-amd-ryzen-ai-npu) · [Image generation](https://huggingface.co/collections/Tomoali/image-generation-models-for-the-amd-ryzen-ai-npu) · [Super-resolution](https://huggingface.co/collections/Tomoali/super-resolution-models-for-the-amd-ryzen-ai-npu-onnx)
+
+## Language models
+
+### [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)　<sub>[Windows release](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo/releases/tag/v0.1.0)</sub>
+
+A Windows patch for FastFlowLM that speeds up prompt processing in [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B). You can chat with the model or extract information from text through a local API. Across two passes of [56 text prompts](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo/blob/v0.1.0/README.md#measurements-on-a-ryzen-ai-7-pro-350), Turbo took a median of **213.2 ms** to return the first visible text and **342.5 ms** to finish a request.
 
 ## Decision models
 
