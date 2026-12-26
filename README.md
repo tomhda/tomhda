@@ -20,9 +20,9 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ## 言語モデル
 
-### [lfm3-direct](https://github.com/tomhda/lfm3-direct)　<sub>[ビルド済みファイル](https://github.com/tomhda/lfm3-direct/releases/tag/v0.1.0)</sub>
+### [LFM3-Direct](https://github.com/tomhda/LFM3-Direct)　<sub>[ビルド済みファイル](https://github.com/tomhda/LFM3-Direct/releases/tag/v0.1.0)</sub>
 
-[LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B)をNPUで動かす、Windows向けの推論エンジンです。FastFlowLMやRyzen AI Softwareを使わず、NPUのカーネルから独自に実装しました。Attention以外の主な計算をNPUで実行し、会話の続きでは新しく加わった分だけを処理します。128トークンの入力に続けて128トークンを生成したときの速度は、中央値 **59.9トークン/秒** でした。同じPCでのFastFlowLM 1.0.17は43.0トークン/秒です（[各4回の比較](https://github.com/tomhda/lfm3-direct#performance)）。
+[LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B)をNPUで動かす、Windows向けの推論エンジンです。FastFlowLMやRyzen AI Softwareを使わず、NPUのカーネルから独自に実装しました。Attention以外の主な計算をNPUで実行し、会話の続きでは新しく加わった分だけを処理します。128トークンの入力に続けて128トークンを生成したときの速度は、中央値 **59.9トークン/秒** でした。同じPCでのFastFlowLM 1.0.17は43.0トークン/秒です（[各4回の比較](https://github.com/tomhda/LFM3-Direct#performance)）。
 
 ### [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)　<sub>[Windows版](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo/releases/tag/v0.2.0)</sub>
 
@@ -141,9 +141,9 @@ Hugging Face collections · [Decision models](https://huggingface.co/collections
 
 ## Language models
 
-### [lfm3-direct](https://github.com/tomhda/lfm3-direct)　<sub>[Prebuilt files](https://github.com/tomhda/lfm3-direct/releases/tag/v0.1.0)</sub>
+### [LFM3-Direct](https://github.com/tomhda/LFM3-Direct)　<sub>[Prebuilt files](https://github.com/tomhda/LFM3-Direct/releases/tag/v0.1.0)</sub>
 
-A Windows inference engine for [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B), built on its own NPU kernels without FastFlowLM or Ryzen AI Software. Most of the computation outside attention runs on the NPU, and follow-up messages only process the new tokens. Median generation speed was **59.9 tokens/s** for 128 tokens after a 128-token prompt, compared with 43.0 tokens/s for FastFlowLM 1.0.17 on the same PC ([four runs each](https://github.com/tomhda/lfm3-direct#performance)).
+A Windows inference engine for [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B), built on its own NPU kernels without FastFlowLM or Ryzen AI Software. Most of the computation outside attention runs on the NPU, and follow-up messages only process the new tokens. Median generation speed was **59.9 tokens/s** for 128 tokens after a 128-token prompt, compared with 43.0 tokens/s for FastFlowLM 1.0.17 on the same PC ([four runs each](https://github.com/tomhda/LFM3-Direct#performance)).
 
 ### [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)　<sub>[Windows release](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo/releases/tag/v0.2.0)</sub>
 
