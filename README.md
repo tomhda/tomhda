@@ -44,7 +44,9 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ### [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)</sub>
 
-[LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B)をPyTorchなしで動かす軽量な推論環境です。テキストや画像に対する複数の質問を処理し、選択肢ごとの確率を返します。[FastFlowLM版](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/main/docs/fastflow.md)の128行カーネルをNPU Turboで使い、短文（123トークン）に対する3問を中央値 **51.88ミリ秒** で処理しました。別の連続測定では、PC全体の消費電力量は1リクエストあたり **2.06 J** でした。
+[LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B)をPyTorchなしで動かす軽量な推論環境です。テキストや画像に対する複数の質問を処理し、選択肢ごとの確率を返します。[FastFlowLM版 v0.3.0](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/v0.3.0/docs/ja/fastflow.md#長文判定)で各3問を判定したところ、応答時間の中央値は **676トークンで191.9ミリ秒、1,244トークンで289.6ミリ秒** でした（NPU Turbo、ローカルHTTP経由、各32回）。
+
+[v0.2.0での短文測定](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/v0.3.0/docs/ja/fastflow.md#短文用の128行npuカーネル)では、123トークン・3問の中央値が **51.88ミリ秒**、別の連続測定でPC全体の消費電力量が1件あたり **2.06 J** でした。
 
 ## 画像生成
 
@@ -165,7 +167,9 @@ Both the language model and the vision encoder of [LiquidAI/d1-3B](https://huggi
 
 ### [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/d1-2B-ryzen-ai-npu)</sub>
 
-A lightweight runtime for [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) that works without PyTorch. It answers multiple questions about text or an image with probabilities for each option. With the 128-row [FastFlowLM](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/main/docs/fastflow.md) kernel in NPU Turbo mode, median latency was **51.88 ms** for three questions on a 123-token text input. In a separate sustained test, the whole system used **2.06 J** per request.
+A lightweight runtime for [LiquidAI/d1-2B](https://huggingface.co/LiquidAI/d1-2B) that works without PyTorch. It answers multiple questions about text or an image with probabilities for each option. With [FastFlowLM support in v0.3.0](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/v0.3.0/docs/fastflow.md#long-text), three questions took a median of **191.9 ms at 676 tokens** and **289.6 ms at 1,244 tokens** over local HTTP (NPU Turbo, 32 requests per input).
+
+[Short-text tests with v0.2.0](https://github.com/tomhda/d1-2b-ryzen-ai-npu/blob/v0.3.0/docs/fastflow.md#optional-128-row-npu-kernel) measured **51.88 ms** for three questions at 123 tokens and **2.06 J** of whole-system energy per request in a separate sustained run.
 
 ## Image generation
 
