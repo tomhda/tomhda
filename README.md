@@ -43,6 +43,14 @@ Real-ESRGAN、SwinIR、AdcSRなどをNPUに移植した際の記録です。内�
 
 </details>
 
+## アーカイブ済み
+
+[d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)、[moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu)、[LFM3-Direct](https://github.com/tomhda/LFM3-Direct)、[LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)は、[Artlite](https://github.com/artlite-project/artlite)の方がより高速な完全上位互換のため存在意義がなくなり、アーカイブしました。
+
+[d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu)は、[FastFlowLM](https://github.com/ROCm/FastFlowLM)の方がより高速な完全上位互換のため存在意義がなくなり、アーカイブしました。
+
+[minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu)は、[Amuse](https://github.com/saddam213/AmuseAI/releases/tag/v4.4.0)の方がより高速な完全上位互換のため存在意義がなくなり、アーカイブしました。
+
 # Windowsアプリ
 
 ### [togu-scaler](https://github.com/tomhda/togu-scaler)
@@ -125,6 +133,14 @@ My notes on porting Real-ESRGAN, SwinIR, AdcSR and other models to the NPU. They
 To download [AdcSR](https://huggingface.co/Tomoali/AdcSR-onnx), you need to accept its license.
 
 </details>
+
+## Archived projects
+
+I archived [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu), [moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu), [LFM3-Direct](https://github.com/tomhda/LFM3-Direct), and [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo) because I consider [Artlite](https://github.com/artlite-project/artlite) a faster, strictly better alternative.
+
+I archived [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu) because I consider [FastFlowLM](https://github.com/ROCm/FastFlowLM) a faster, strictly better alternative.
+
+I archived [minimax-h3-image-ryzen-ai-npu](https://github.com/tomhda/minimax-h3-image-ryzen-ai-npu) because I consider [Amuse](https://github.com/saddam213/AmuseAI/releases/tag/v4.4.0) a faster, strictly better alternative.
 
 # Windows apps
 
