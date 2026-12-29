@@ -13,10 +13,18 @@ tomhdaです。
 
 # AMD Ryzen AI NPU
 
-AMD Ryzen AI NPU（XDNA 2）で動く判定モデルと超解像モデルを公開しています。<br>
+AMD Ryzen AI NPU（XDNA 2）で動く言語モデルの推論エンジン、判定モデル、超解像モデルを公開しています。<br>
 以下の数値はRyzen AI 7 PRO 350を搭載したノートPCでの実測です。
 
 Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/decision-models-for-the-amd-ryzen-ai-npu) · [超解像](https://huggingface.co/collections/Tomoali/super-resolution-models-for-the-amd-ryzen-ai-npu-onnx)
+
+## 言語モデル
+
+### [HIJU](https://github.com/tomhda/HIJU)　<sub>[ビルド済みファイル](https://github.com/tomhda/HIJU/releases/tag/v0.3.0)</sub>
+
+AMD Ryzen AI NPU（XDNA 2）向けに独自開発した言語モデル推論エンジンです。現在はLFM3-1.7Bに対応し、GGUF形式（Q4_0）のモデルを直接読み込めます。
+
+投機的デコード使用時、512トークンの文書から200トークンの要約を生成するまで平均 **1.52秒**（生成速度139トークン/秒）。[測定条件と結果](https://github.com/tomhda/HIJU/blob/main/docs/ja/README.md#性能)
 
 ## 判定モデル
 
@@ -45,7 +53,7 @@ Real-ESRGAN、SwinIR、AdcSRなどをNPUに移植した際の記録です。内�
 
 ## アーカイブ済み
 
-[d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)、[moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu)、[LFM3-Direct](https://github.com/tomhda/LFM3-Direct)、[LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)は、[Artlite](https://github.com/artlite-project/artlite)の方がより高速な完全上位互換のため存在意義がなくなり、アーカイブしました。
+[d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu)、[moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu)、[LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo)は、[Artlite](https://github.com/artlite-project/artlite)の方がより高速な完全上位互換のため存在意義がなくなり、アーカイブしました。
 
 [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu)は、[FastFlowLM](https://github.com/ROCm/FastFlowLM)の方がより高速な完全上位互換のため存在意義がなくなり、アーカイブしました。
 
@@ -104,10 +112,18 @@ I build handy tools for my work, and products I'm personally curious about.
 
 # AMD Ryzen AI NPU
 
-These decision and super-resolution models run locally on AMD Ryzen AI NPUs (XDNA 2).<br>
+I build a language model inference engine, decision models and super-resolution models for AMD Ryzen AI NPUs (XDNA 2).<br>
 I measured performance on a laptop with a Ryzen AI 7 PRO 350.
 
 Hugging Face collections · [Decision models](https://huggingface.co/collections/Tomoali/decision-models-for-the-amd-ryzen-ai-npu) · [Super-resolution](https://huggingface.co/collections/Tomoali/super-resolution-models-for-the-amd-ryzen-ai-npu-onnx)
+
+## Language models
+
+### [HIJU](https://github.com/tomhda/HIJU)　<sub>[Prebuilt files](https://github.com/tomhda/HIJU/releases/tag/v0.3.0)</sub>
+
+HIJU is a language model inference engine I developed for AMD Ryzen AI NPUs (XDNA 2). It currently supports LFM3-1.7B and loads Q4_0 GGUF files directly.
+
+With speculative decoding, generating a 200-token summary of a 512-token document took **1.52 seconds** on average, including input processing, with a decode speed of 139 tokens/s. [Benchmark details](https://github.com/tomhda/HIJU#performance)
 
 ## Decision models
 
@@ -136,7 +152,7 @@ To download [AdcSR](https://huggingface.co/Tomoali/AdcSR-onnx), you need to acce
 
 ## Archived projects
 
-I archived [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu), [moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu), [LFM3-Direct](https://github.com/tomhda/LFM3-Direct), and [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo) because I consider [Artlite](https://github.com/artlite-project/artlite) a faster, strictly better alternative.
+I archived [d1-2b-ryzen-ai-npu](https://github.com/tomhda/d1-2b-ryzen-ai-npu), [moss-image-ryzen-ai-npu](https://github.com/tomhda/moss-image-ryzen-ai-npu), and [LFM3-1.7B-NPU2-Turbo](https://github.com/tomhda/LFM3-1.7B-NPU2-Turbo) because I consider [Artlite](https://github.com/artlite-project/artlite) a faster, strictly better alternative.
 
 I archived [d1-3b-ryzen-ai-npu](https://github.com/tomhda/d1-3b-ryzen-ai-npu) because I consider [FastFlowLM](https://github.com/ROCm/FastFlowLM) a faster, strictly better alternative.
 
