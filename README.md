@@ -20,7 +20,7 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ## 言語モデル
 
-### [HIJU](https://github.com/tomhda/HIJU)　<sub>[ビルド済みファイル](https://github.com/tomhda/HIJU/releases/tag/v0.3.0)</sub>
+### [HIJU](https://github.com/tomhda/HIJU)　<sub>[ビルド済みファイル](https://github.com/tomhda/HIJU/releases/tag/v0.1.0)</sub>
 
 AMD Ryzen AI NPU（XDNA 2）向けに独自開発した言語モデル推論エンジンです。現在はLFM3-1.7Bに対応し、GGUF形式（Q4_0）のモデルを直接読み込めます。
 
@@ -119,7 +119,7 @@ Hugging Face collections · [Decision models](https://huggingface.co/collections
 
 ## Language models
 
-### [HIJU](https://github.com/tomhda/HIJU)　<sub>[Prebuilt files](https://github.com/tomhda/HIJU/releases/tag/v0.3.0)</sub>
+### [HIJU](https://github.com/tomhda/HIJU)　<sub>[Prebuilt files](https://github.com/tomhda/HIJU/releases/tag/v0.1.0)</sub>
 
 HIJU is a language model inference engine I developed for AMD Ryzen AI NPUs (XDNA 2). It currently supports LFM3-1.7B and loads Q4_0 GGUF files directly.
 
