@@ -20,9 +20,9 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ## 言語モデル
 
-### [HIJU](https://github.com/tomhda/HIJU)　<sub>[ビルド済みファイル](https://github.com/tomhda/HIJU/releases/tag/v0.1.0)</sub>
+### [HIJU](https://github.com/tomhda/HIJU)　<sub>[ビルド済みファイル](https://github.com/tomhda/HIJU/releases/tag/v0.2.0)</sub>
 
-AMD Ryzen AI NPU（XDNA 2）向けに独自開発した言語モデル推論エンジンです。現在はLFM3-1.7Bに対応し、GGUF形式（Q4_0）のモデルを直接読み込めます。
+AMD Ryzen AI NPU（XDNA 2）向けに独自開発した言語モデル推論エンジンです。現在はLFM3-1.7BとQwen3-1.7Bに対応し、GGUF形式（Q4_0）のモデルを直接読み込めます。
 
 投機的デコード使用時、512トークンの文書から200トークンの要約を生成するまで平均 **1.52秒**（生成速度139トークン/秒）。[測定条件と結果](https://github.com/tomhda/HIJU/blob/main/docs/ja/README.md#性能)
 
@@ -119,9 +119,9 @@ Hugging Face collections · [Decision models](https://huggingface.co/collections
 
 ## Language models
 
-### [HIJU](https://github.com/tomhda/HIJU)　<sub>[Prebuilt files](https://github.com/tomhda/HIJU/releases/tag/v0.1.0)</sub>
+### [HIJU](https://github.com/tomhda/HIJU)　<sub>[Prebuilt files](https://github.com/tomhda/HIJU/releases/tag/v0.2.0)</sub>
 
-HIJU is a language model inference engine I developed for AMD Ryzen AI NPUs (XDNA 2). It currently supports LFM3-1.7B and loads Q4_0 GGUF files directly.
+HIJU is a language model inference engine I developed for AMD Ryzen AI NPUs (XDNA 2). It currently supports LFM3-1.7B and Qwen3-1.7B and loads Q4_0 GGUF files directly.
 
 With speculative decoding, generating a 200-token summary of a 512-token document took **1.52 seconds** on average, including input processing, with a decode speed of 139 tokens/s. [Benchmark details](https://github.com/tomhda/HIJU#performance)
 
