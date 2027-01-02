@@ -22,9 +22,14 @@ Hugging Face　[判定モデル](https://huggingface.co/collections/Tomoali/deci
 
 ### [HIJU](https://github.com/tomhda/HIJU)　<sub>[ビルド済みファイル](https://github.com/tomhda/HIJU/releases/latest)</sub>
 
-HIJU（飛鷲）は、AMD Ryzen AI NPU（XDNA 2）向けに独自開発した言語モデル推論エンジンです。現在はLFM3-1.7B、Qwen3-1.7B、Qwen3.5-4Bに対応し、GGUF形式（Q4_0）のモデルを直接読み込めます。
+HIJU（飛鷲）は、AMD Ryzen AI NPU（XDNA 2）向けに独自開発した言語モデル推論エンジンです。
+
+- **言語モデル:** LFM3-1.7B、Qwen3-1.7B、Qwen3.5-4B（GGUF形式のQ4_0を直接読み込み）
+- **判定モデル:** H2O-Lightning-4B
 
 LFM3-1.7Bで投機的デコードを使用した場合、512トークンの文書から200トークンの要約を生成するまでの時間は平均 **1.54秒**（生成速度138トークン/秒）でした。[測定条件と結果](https://github.com/tomhda/HIJU/blob/main/docs/ja/README.md#性能)
+
+H2O-Lightning-4Bに1280×800のスクリーンショット11枚を各12問で送ったところ、1枚あたりの応答時間は中央値 **0.85秒** でした。
 
 ## 判定モデル
 
@@ -34,7 +39,7 @@ LFM3-1.7Bで投機的デコードを使用した場合、512トークンの文�
 
 ### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)　<sub>[変換済みモデル](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)</sub>
 
-[h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b)のNPU対応版です。テキストや画像の分類・採点に加え、ボタンや入力欄の位置を矩形の座標で返せます。[モード5](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu#packed-questions)では、同じ画面についての質問を6問ずつ並列処理します。1280×800のスクリーンショット11枚に各12問を送ったところ、1枚あたりの応答時間は中央値 **4.992秒** でした。
+[h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b)のNPU対応版です。テキストや画像の分類・採点に加え、ボタンや入力欄の位置を矩形の座標で返せます。[モード5](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu#packed-questions)では、同じ画面についての質問を6問ずつ並列処理します。1280×800のスクリーンショット11枚に各12問を送ったところ、1枚あたりの応答時間は中央値 **4.992秒** でした。同じモデルは[HIJU](https://github.com/tomhda/HIJU)でも動作し、応答時間はより短くなります。
 
 ## 超解像
 
@@ -121,9 +126,14 @@ Hugging Face collections · [Decision models](https://huggingface.co/collections
 
 ### [HIJU](https://github.com/tomhda/HIJU)　<sub>[Prebuilt files](https://github.com/tomhda/HIJU/releases/latest)</sub>
 
-HIJU (飛鷲, "soaring eagle") is a language model inference engine I developed for AMD Ryzen AI NPUs (XDNA 2). It currently supports LFM3-1.7B, Qwen3-1.7B and Qwen3.5-4B and loads Q4_0 GGUF files directly.
+HIJU (飛鷲, "soaring eagle") is a language model inference engine I developed for AMD Ryzen AI NPUs (XDNA 2).
+
+- **Language models:** LFM3-1.7B, Qwen3-1.7B, Qwen3.5-4B (loads Q4_0 GGUF files directly)
+- **Decision model:** H2O-Lightning-4B
 
 With LFM3-1.7B and speculative decoding, generating a 200-token summary of a 512-token document took **1.54 seconds** on average, including input processing, with a decode speed of 138 tokens/s. [Benchmark details](https://github.com/tomhda/HIJU#performance)
+
+With H2O-Lightning-4B, median response time was **0.85 seconds** per screenshot across 11 screenshots (1280×800, 12 questions each).
 
 ## Decision models
 
@@ -133,7 +143,7 @@ A Ryzen AI NPU port of [perplexity-ai/pplx-decider-flash-v1.2](https://huggingfa
 
 ### [h2o-lightning-4b-ryzen-ai-npu](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu)　<sub>[NPU model files](https://huggingface.co/Tomoali/h2o-lightning-4b-ryzen-ai-npu)</sub>
 
-This NPU port of [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) can classify and score text and images, and return bounding boxes for buttons and input fields. [Mode 5](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu#packed-questions) processes six questions about the same screenshot in parallel. Median response time was **4.992 seconds** per screenshot across 11 screenshots (1280×800, 12 questions each).
+This NPU port of [h2oai/h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) can classify and score text and images, and return bounding boxes for buttons and input fields. [Mode 5](https://github.com/tomhda/h2o-lightning-4b-ryzen-ai-npu#packed-questions) processes six questions about the same screenshot in parallel. Median response time was **4.992 seconds** per screenshot across 11 screenshots (1280×800, 12 questions each). The same model also runs on [HIJU](https://github.com/tomhda/HIJU), with shorter response times.
 
 ## Super-resolution
 
